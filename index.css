@@ -637,22 +637,27 @@ input, select, textarea { font-family: inherit; outline: none; }
 .bnav-item.active { color: var(--a); }
 .bnav-item.active i { filter: drop-shadow(0 0 4px var(--a-glow)); }
 
-.bnav-fab-placeholder { width: 62px; flex-shrink: 0; }
-
-/* ===== FLOATING ACTION BUTTON (FAB) ===== */
-.fab {
-  position: fixed;
-  bottom: calc(var(--bnav-h) + var(--safe-b) + 8px);
-  left: 50%; transform: translateX(-50%);
-  width: 56px; height: 56px; border-radius: 50%;
+.bnav-add-icon-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   background: linear-gradient(135deg, var(--a), var(--orange));
-  color: white; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 20px var(--a-glow), 0 2px 6px rgba(0,0,0,0.3);
-  z-index: 91; transition: transform var(--trans-spring), box-shadow var(--trans-s);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 2px 8px var(--a-glow);
+  margin-bottom: 2px;
+  transition: transform 0.2s ease, box-shadow var(--trans-s);
 }
-.fab i { width: 24px; height: 24px; }
-.fab:hover { transform: translateX(-50%) scale(1.08) translateY(-2px); }
-.fab:active { transform: translateX(-50%) scale(0.95); }
+.bnav-add-icon-wrap i {
+  width: 15px !important;
+  height: 15px !important;
+  color: white !important;
+}
+.bnav-item:hover .bnav-add-icon-wrap {
+  transform: scale(1.12);
+}
 
 /* ===== BOTTOM SHEETS / SYSTEM FORMS ===== */
 .sheet-overlay {

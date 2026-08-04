@@ -567,8 +567,13 @@
       <i data-lucide="wallet"></i>
       <span>Carteras</span>
     </button>
-    <!-- FAB Center -->
-    <div class="bnav-fab-placeholder"></div>
+    <!-- Center Register Button -->
+    <button type="button" class="bnav-item bnav-add-btn" id="bnav-add" onclick="openQuickActionSheet()">
+      <div class="bnav-add-icon-wrap">
+        <i data-lucide="plus"></i>
+      </div>
+      <span>Registrar</span>
+    </button>
     <button class="bnav-item" id="bnav-clientes" onclick="showSection('clientes')">
       <i data-lucide="users"></i>
       <span>Kreika</span>
@@ -582,13 +587,6 @@
       <span>Diario</span>
     </button>
   </nav>
-
-  <!-- ========== CENTER FAB (Registrar algo rápidamente) ========== -->
-  <button class="fab" id="fab" onclick="openQuickActionSheet()" title="Acción rápida">
-    <i data-lucide="plus"></i>
-  </button>
-
-  <!-- ==================== SCREEN SHEETS / MODALES OVERLAYS ==================== -->
 
   <!-- QUICK ACTION SELECTOR SHEET -->
   <div class="sheet-overlay" id="sheet-quick-action" onclick="closeSheetOnBg(event,'sheet-quick-action')">
