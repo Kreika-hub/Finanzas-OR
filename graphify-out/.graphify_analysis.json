@@ -1,0 +1,210 @@
+{
+  "communities": {
+    "0": [
+      "app",
+      "app_cat_config",
+      "app_demo_expenses",
+      "app_demo_goals",
+      "app_fmtdate",
+      "app_loadstate",
+      "app_months",
+      "app_selectemoji",
+      "app_showsection",
+      "app_state",
+      "app_togglesidebar"
+    ],
+    "1": [
+      "app_addexpense",
+      "app_marksettled",
+      "app_renderall",
+      "app_rendersettlementhistory",
+      "app_uid",
+      "app_updatenamedisplays"
+    ],
+    "2": [
+      "app_computebalances",
+      "app_rendercategorybars",
+      "app_renderdashboard",
+      "app_rendersettlement",
+      "app_setel",
+      "app_updatesplit"
+    ],
+    "3": [
+      "app_fmtmoney",
+      "app_rendercomparisonbars",
+      "app_renderdonutchart",
+      "app_rendermonthlychart",
+      "app_renderreports",
+      "app_toggletheme"
+    ],
+    "4": [
+      "app_addgoal",
+      "app_contributegoal",
+      "app_deletegoal",
+      "app_rendergoals",
+      "app_showtoast"
+    ],
+    "5": [
+      "app_eschtml",
+      "app_fmtdatehuman",
+      "app_rendertransactions",
+      "app_rendertxlist"
+    ],
+    "6": [
+      "app_deleteexpense",
+      "app_savestate",
+      "app_setupprofilerename"
+    ],
+    "7": [
+      "app_openaddexpense",
+      "app_openaddgoal",
+      "app_openmodal"
+    ],
+    "8": [
+      "app_closemodal",
+      "app_closemodalonbg"
+    ]
+  },
+  "cohesion": {
+    "0": 0.18181818181818182,
+    "1": 0.4666666666666667,
+    "2": 0.4,
+    "3": 0.4666666666666667,
+    "4": 0.6,
+    "5": 0.5,
+    "6": 0.6666666666666666,
+    "7": 0.6666666666666666,
+    "8": 1.0
+  },
+  "gods": [
+    {
+      "id": "app_fmtmoney",
+      "label": "fmtMoney()",
+      "degree": 13
+    },
+    {
+      "id": "app_renderall",
+      "label": "renderAll()",
+      "degree": 12
+    },
+    {
+      "id": "app_savestate",
+      "label": "saveState()",
+      "degree": 9
+    },
+    {
+      "id": "app_renderdashboard",
+      "label": "renderDashboard()",
+      "degree": 8
+    },
+    {
+      "id": "app_rendergoals",
+      "label": "renderGoals()",
+      "degree": 8
+    },
+    {
+      "id": "app_marksettled",
+      "label": "markSettled()",
+      "degree": 7
+    },
+    {
+      "id": "app_addexpense",
+      "label": "addExpense()",
+      "degree": 7
+    },
+    {
+      "id": "app_showtoast",
+      "label": "showToast()",
+      "degree": 7
+    },
+    {
+      "id": "app_rendertxlist",
+      "label": "renderTxList()",
+      "degree": 6
+    },
+    {
+      "id": "app_addgoal",
+      "label": "addGoal()",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "addGoal()",
+      "target": "uid()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 4"
+    },
+    {
+      "source": "addExpense()",
+      "target": "fmtMoney()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 3 → community 1"
+    },
+    {
+      "source": "contributeGoal()",
+      "target": "fmtMoney()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 3 → community 4"
+    },
+    {
+      "source": "renderCategoryBars()",
+      "target": "fmtMoney()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 3 → community 2"
+    },
+    {
+      "source": "renderTxList()",
+      "target": "fmtMoney()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 3 → community 5"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `fmtMoney()` connect `fmtMoney` to `app.js`, `renderAll`, `renderDashboard`, `renderGoals`, `renderTxList`?",
+      "why": "High betweenness centrality (0.027) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `renderAll()` connect `renderAll` to `app.js`, `renderDashboard`, `fmtMoney`, `renderGoals`, `renderTxList`, `saveState`?",
+      "why": "High betweenness centrality (0.023) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `saveState()` connect `saveState` to `app.js`, `renderAll`, `renderDashboard`, `renderGoals`?",
+      "why": "High betweenness centrality (0.010) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `state`, `CAT_CONFIG`, `MONTHS` to the rest of the system?",
+      "why": "5 weakly-connected nodes found - possible documentation gaps or missing edges."
+    }
+  ]
+}

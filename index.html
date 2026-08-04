@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0e14" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DuoFinanzas 💕</title>
+  <meta name="description" content="El universo financiero compartido de Stefani & Maria" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- ========== TOP HEADER ========== -->
+  <header class="top-header" id="top-header">
+    <div class="header-logo" onclick="showSection('dashboard')">
+      <div class="logo-icon-sm">
+        <!-- SVG Bauhaus-like shape -->
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <circle cx="6" cy="6" r="4" fill="#FF6B1A"/>
+          <rect x="12" y="2" width="8" height="8" rx="1" fill="var(--a)"/>
+          <polygon points="6,22 2,14 10,14" fill="var(--b)"/>
+        </svg>
+      </div>
+      <span class="logo-text-sm">Duo<strong>Finanzas</strong></span>
+    </div>
+    <div class="header-actions">
+      <!-- BCV rate pill -->
+      <div class="bcv-pill" id="bcv-header-pill" onclick="changeBcvRate()">
+        <span>BCV: </span><strong id="bcv-rate-val">--.--</strong>
+      </div>
+      <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Cambiar tema">
+        <i data-lucide="moon" id="theme-icon"></i>
+      </button>
+      
+      <!-- Hamburguer menu wrapper -->
+      <div class="hdr-menu-wrap">
+        <button class="icon-btn" id="hdr-menu-btn" onclick="toggleHeaderMenu()">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="hdr-dropdown" id="hdr-dropdown">
+          <button class="hdr-drop-item" onclick="showSection('sync');closeHeaderMenu()">
+            <i data-lucide="refresh-cw"></i> Sincronizar (WhatsApp)
+          </button>
+          <button class="hdr-drop-item" onclick="resetAppConfirm();closeHeaderMenu()">
+            <i data-lucide="trash"></i> Resetear aplicación
+          </button>
+          <div class="hdr-drop-divider"></div>
+          <button class="hdr-drop-item" onclick="openProfileEdit('A');closeHeaderMenu()">
+            <img class="avatar sm" id="drop-avatar-a-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2750%27%20fill%3D%27%23FF6B1A%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2765%27%20font-size%3D%2745%27%20font-family%3D%27sans-serif%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"/>
+            <span id="hdr-name-a">Stefani</span>
+          </button>
+          <button class="hdr-drop-item" onclick="openProfileEdit('B');closeHeaderMenu()">
+            <img class="avatar sm" id="drop-avatar-b-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2750%27%20fill%3D%27%2300BCD4%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2765%27%20font-size%3D%2745%27%20font-family%3D%27sans-serif%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"/>
+            <span id="hdr-name-b">Maria</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN SCROLL AREA ========== -->
+  <main class="main-scroll" id="main-scroll">
+
+    <!-- ==================== SECTION 1: CAMPUS (INICIO) ==================== -->
+    <section class="section active" id="section-dashboard">
+      
+      <!-- Pair Avatars and Campus Status -->
+      <div class="campus-header-card">
+        <div class="campus-avatars">
+          <div class="partner-avatar-wrap" onclick="openProfileEdit('A')">
+            <div class="avatar-photo-container">
+              <img id="campus-avatar-a" class="avatar-img" src="" alt="Stefani" />
+              <div class="edit-badge"><i data-lucide="pencil"></i></div>
+            </div>
+            <span class="avatar-name" id="campus-name-a">Stefani</span>
+          </div>
+          
+          <div class="campus-middle-icon">
+            <svg class="heart-pulse" viewBox="0 0 24 24" width="28" height="28" fill="var(--a)">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+
+          <div class="partner-avatar-wrap" onclick="openProfileEdit('B')">
+            <div class="avatar-photo-container">
+              <img id="campus-avatar-b" class="avatar-img" src="" alt="Maria" />
+              <div class="edit-badge"><i data-lucide="pencil"></i></div>
+            </div>
+            <span class="avatar-name" id="campus-name-b">Maria</span>
+          </div>
+        </div>
+
+        <!-- Emotion Face Status Container (Bauhaus Faces) -->
+        <div class="emotional-status-box">
+          <div class="emotion-svg-container" id="campus-emotion-face">
+            <!-- Dynamic facial emotion SVG here -->
+          </div>
+          <div class="emotion-text-wrap">
+            <h4 id="campus-emotion-title">Todo se ve genial</h4>
+            <p id="campus-emotion-desc">Sin deudas pendientes y presupuesto en orden.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Balance Box -->
+      <div class="general-balance-container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:0.75rem;">
+          <div>
+            <div class="balance-meta" style="opacity: 0.85;">Balance Disponible</div>
+            <div class="balance-main" id="campus-available-balance" style="font-size:2.2rem; font-weight:800; color:white; line-height:1.1;">$0.00</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="balance-meta" style="font-size:0.65rem; opacity:0.75;">Total Fiduciario</div>
+            <div style="font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:rgba(255,255,255,0.9);" id="campus-total-balance">$0.00</div>
+          </div>
+        </div>
+        
+        <div class="mini-wallet-grid">
+          <div class="mini-wallet-card" style="border-left: 3px solid var(--purple)">
+            <span class="mw-label">Zelle (USD)</span>
+            <span class="mw-val" id="mini-balance-zelle">$0.00</span>
+          </div>
+          <div class="mini-wallet-card" style="border-left: 3px solid var(--amber)">
+            <span class="mw-label">Efectivo (USD)</span>
+            <span class="mw-val" id="mini-balance-cash">$0.00</span>
+          </div>
+          <div class="mini-wallet-card" style="border-left: 3px solid var(--b)">
+            <span class="mw-label">VES (Bs)</span>
+            <span class="mw-val" id="mini-balance-ves">Bs 0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kreika Urgent Alerts -->
+      <div class="section-block" id="kreika-alerts-block" style="display:none;">
+        <div class="block-header">
+          <span class="block-title font-title text-orange">
+            <i data-lucide="alert-circle" style="vertical-align:middle; margin-right:4px;"></i> Alertas 
+            <svg class="logo-kreika-svg" viewBox="0 0 1080 1080" style="height:14px; width:auto; vertical-align:middle; fill:currentColor; margin-left:2px; display:inline-block;"><path d="m127.23,518.22c0,1.85,1.5,3.35,3.35,3.35h3.35c11.39,0,22.11-2.29,32.16-6.87,10.05-4.58,18.76-10.89,26.13-18.93,7.37-8.04,13.18-17.48,17.42-28.31,3.87-9.88,5.98-20.38,6.32-31.47.05-1.79,1.55-3.2,3.34-3.2h30.17c1.86,0,3.39,1.52,3.35,3.39-.48,22.33-5.78,42.53-15.88,60.6-9.77,17.48-22.81,31.46-39.11,41.94-1.98,1.27-2.06,4.09-.18,5.51,5.6,4.24,10.88,9.42,15.84,15.54,6.14,7.6,12.23,17.09,18.26,28.48l34.83,64.07c1.21,2.23-.4,4.95-2.94,4.95h-38.27c-1.23,0-2.36-.67-2.94-1.75l-26.86-49.51c-4.92-9.16-9.66-16.8-14.24-22.95-4.58-6.14-9.38-11.06-14.41-14.74-5.03-3.68-10.44-6.25-16.25-7.71-5.81-1.45-12.51-2.18-20.1-2.18h0c-1.85,0-3.35,1.5-3.35,3.35v92.14c0,1.85-1.5,3.35-3.35,3.35h-33.5c-1.85,0-3.35-1.5-3.35-3.35v-217.78c0-1.85,1.5-3.35,3.35-3.35h33.5c1.85,0,3.35,1.5,3.35,3.35v82.08Z"/><path d="m368.12,526.69c0,1.78-1.4,3.24-3.18,3.34-10.35.54-18.68,3.75-24.96,9.63-6.93,6.48-10.39,15.3-10.39,26.47v87.78c0,1.85-1.5,3.35-3.35,3.35h-30.15c-1.85,0-3.35-1.5-3.35-3.35v-86.44c0-11.39,1.78-21.66,5.36-30.82,3.57-9.16,8.65-16.97,15.24-23.45,6.59-6.48,14.52-11.44,23.79-14.91,8.31-3.1,17.48-4.82,27.51-5.14,1.9-.06,3.48,1.45,3.48,3.35v30.19Z"/><path d="m381.53,576.85c0-12.06,2.06-23.23,6.2-33.5,4.13-10.27,9.88-19.15,17.25-26.64,7.37-7.48,16.13-13.29,26.3-17.42,10.16-4.13,21.27-6.2,33.34-6.2s23.17,2.07,33.34,6.2c10.16,4.14,18.93,9.94,26.3,17.42,7.37,7.49,13.12,16.37,17.26,26.64,4.13,10.28,6.2,21.44,6.2,33.5,0,1.57-.06,3.07-.17,4.52-.06.79-.17,1.69-.33,2.7-.25,1.63-1.67,2.83-3.31,2.83h-120.7c-2.16,0-3.79,2.02-3.26,4.12,2.4,9.46,7.08,17.08,14.03,22.86,7.93,6.59,18.14,9.88,30.66,9.88,8.49,0,16.02-1.56,22.62-4.69,6.05-2.87,11.03-6.98,14.92-12.3.64-.88,1.65-1.43,2.75-1.43h33.75c2.33,0,3.97,2.33,3.15,4.51-2.53,6.71-5.81,12.86-9.83,18.44-4.92,6.82-10.78,12.62-17.59,17.42-6.81,4.81-14.41,8.49-22.78,11.06-8.38,2.57-17.37,3.85-26.97,3.85-12.06,0-23.18-2.07-33.34-6.2-10.17-4.13-18.93-9.88-26.3-17.25-7.37-7.37-13.12-16.19-17.25-26.47-4.14-10.27-6.2-21.55-6.2-33.84Zm122.07-16.75c2.44,0,4.06-2.52,3.06-4.74-3.23-7.16-7.97-12.95-14.23-17.37-7.6-5.36-16.87-8.04-27.81-8.04s-20.55,2.68-28.14,8.04c-6.28,4.43-10.96,10.24-14.03,17.43-.95,2.21.68,4.69,3.08,4.69h78.07Z"/><path d="m592.94,419.39c6.7,0,12.28,2.24,16.75,6.7,4.47,4.47,6.7,10.05,6.7,16.75s-2.24,12.29-6.7,16.75c-4.47,4.47-10.05,6.7-16.75,6.7s-12.29-2.23-16.75-6.7c-4.47-4.46-6.7-10.05-6.7-16.75s2.23-12.28,6.7-16.75,10.05-6.7,16.75-6.7Zm-15.08,77.06h30.15c1.85,0,3.35,1.5,3.35,3.35v154.12c0,1.85-1.5,3.35-3.35,3.35h-30.15c-1.85,0-3.35-1.5-3.35-3.35v-154.12c0-1.85,1.5-3.35,3.35-3.35Z"/><path d="m778.15,496.44c1.9,0,3.41,1.59,3.35,3.49-.46,14.89-3.91,28.19-10.33,39.9-6.2,11.29-14.71,20.66-25.55,28.1-1.87,1.28-1.96,3.97-.2,5.39,4.87,3.93,9.49,8.56,13.86,13.92,5.47,6.7,10.89,14.74,16.25,24.12l23.57,40.88c1.29,2.23-.32,5.02-2.9,5.02h-34.82c-1.2,0-2.3-.64-2.9-1.67l-20.14-34.85c-3.8-6.48-7.54-11.89-11.22-16.25-3.68-4.35-7.65-7.87-11.89-10.55-4.25-2.68-8.94-4.57-14.07-5.7-5.14-1.11-11.06-1.68-17.76-1.68h-1.68v67.34c0,1.85-1.5,3.35-3.35,3.35h-30.15c-1.85,0-3.35-1.5-3.35-3.35v-217.78c0-1.85,1.5-3.35,3.35-3.35h30.15c1.85,0,3.35,1.5,3.35,3.35v110.9c0,1.85,1.5,3.35,3.35,3.35h0c18.98,0,33.67-4.74,44.06-14.24,9.72-8.89,14.9-21.06,15.52-36.51.07-1.79,1.55-3.2,3.34-3.2h30.17Z"/><path d="m932.66,578.53v-18.43c0-1.85,1.5-3.35,3.35-3.35h30.15c1.85,0,3.35,1.5,3.35,3.35v40.88c0,7.15,2.06,12.73,6.2,16.75,3.54,3.45,8.27,5.42,14.19,5.91,1.74.14,3.06,1.65,3.06,3.4v30.14c0,1.92-1.61,3.44-3.52,3.36-8.89-.41-17.04-2.39-24.45-5.95-7.24-3.48-13.27-8.12-18.09-13.93-1.21-1.46-3.37-1.65-4.79-.39-6.75,6-14.43,10.77-23.01,14.32-9.72,4.02-20.27,6.03-31.66,6.03s-22.11-2.13-32.16-6.37c-10.05-4.24-18.76-10.05-26.13-17.42-7.37-7.37-13.18-16.08-17.42-26.13-4.25-10.05-6.37-20.77-6.37-32.16s2.12-22.39,6.37-32.33c4.24-9.94,10.05-18.59,17.42-25.97,7.37-7.37,16.08-13.18,26.13-17.42,10.05-4.24,20.77-6.37,32.16-6.37h78.73c1.85,0,3.35,1.5,3.35,3.35v30.15c0,1.85-1.5,3.35-3.35,3.35h-78.73c-6.26,0-12.12,1.17-17.59,3.52-5.48,2.35-10.28,5.53-14.41,9.55-4.14,4.02-7.37,8.77-9.72,14.24-2.35,5.48-3.52,11.45-3.52,17.92s1.17,12.18,3.52,17.76c2.35,5.59,5.58,10.39,9.72,14.41,4.13,4.02,8.93,7.2,14.41,9.55,5.47,2.35,11.33,3.52,17.59,3.52s12.45-1.17,17.92-3.52c5.47-2.35,10.22-5.53,14.24-9.55,4.02-4.02,7.2-8.82,9.55-14.41,2.35-5.58,3.52-11.5,3.52-17.76Z"/></svg>
+          </span>
+        </div>
+        <div class="kreika-alert-list" id="kreika-alerts-container">
+          <!-- Urgencies go here -->
+        </div>
+      </div>
+
+      <!-- Recent logs -->
+      <div class="section-block">
+        <div class="block-header">
+          <span class="block-title font-title">Movimientos Recientes</span>
+          <button class="link-btn" onclick="showSection('wallet')">Ver carteras</button>
+        </div>
+        <div class="tx-list" id="campus-recent-withdrawals">
+          <!-- List of recent deposits/withdrawals -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SECTION 2: BILLETERAS ==================== -->
+    <section class="section" id="section-wallet">
+      <div class="section-block" style="padding: 1rem 0 0.5rem 0;">
+        <div class="block-header" style="padding: 0 1rem;">
+          <span class="block-title font-title">Carteras Multi-moneda</span>
+          <button class="link-btn" onclick="openWithdrawalSheet()">Registrar Retiro/Pago</button>
+        </div>
+
+        <!-- Wallets Sweep Carousel -->
+        <div class="wallets-carousel-container">
+          <!-- Zelle Card -->
+          <div class="large-card-wrapper">
+            <div class="bank-card zelle-card" onclick="openWalletDetails('Zelle')">
+              <div class="card-top-row">
+                <span class="card-brand">Zelle</span>
+                <span class="card-type">USD</span>
+              </div>
+              <div class="card-middle-row">
+                <div class="card-chip"></div>
+                <div class="card-balance" id="large-balance-zelle">$0.00</div>
+                <div class="card-available-tag" id="large-avail-zelle">Disponible: $0.00</div>
+              </div>
+              <div class="card-bottom-row">
+                <div class="card-holder">Stefani & Maria</div>
+                <div class="card-number">•••• •••• •••• 9912</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cash Card -->
+          <div class="large-card-wrapper">
+            <div class="bank-card cash-card" onclick="openWalletDetails('Efectivo')">
+              <div class="card-top-row">
+                <span class="card-brand">Efectivo</span>
+                <span class="card-type">USD</span>
+              </div>
+              <div class="card-middle-row">
+                <div class="card-chip"></div>
+                <div class="card-balance" id="large-balance-cash">$0.00</div>
+                <div class="card-available-tag" id="large-avail-cash">Disponible: $0.00</div>
+              </div>
+              <div class="card-bottom-row">
+                <div class="card-holder">Fondo Casa</div>
+                <div class="card-number">•••• •••• •••• 0772</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VES Card -->
+          <div class="large-card-wrapper">
+            <div class="bank-card ves-card" onclick="openWalletDetails('VES')">
+              <div class="card-top-row">
+                <span class="card-brand">Cuentas Bs</span>
+                <span class="card-type">VES</span>
+              </div>
+              <div class="card-middle-row">
+                <div class="card-chip"></div>
+                <div class="card-balance" id="large-balance-ves">Bs 0.00</div>
+                <div class="card-available-tag" id="large-avail-ves">Disponible: Bs 0.00</div>
+              </div>
+              <div class="card-bottom-row">
+                <div class="card-holder" id="large-balance-ves-usd">Equivale a $0.00 (Tasa BCV)</div>
+                <div class="card-number">•••• •••• •••• 4500</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Debt Liquidator Tool inside Wallet -->
+      <div class="section-block" style="margin-top: 1rem;">
+        <div class="block-header">
+          <span class="block-title font-title">Liquidador de Cuentas</span>
+          <span class="split-badge-sm" id="wallet-split-badge">50/50</span>
+        </div>
+        
+        <div class="net-card" style="margin: 0; padding:1.25rem;">
+          <div class="net-card-icon"><i data-lucide="scale"></i></div>
+          <div class="net-card-body">
+            <h4 id="wallet-net-label">Cuentas compartidas</h4>
+            <p class="net-card-amount" id="wallet-net-amount">$0.00</p>
+            <p class="net-card-label" id="wallet-net-summary">Stefani y Maria están de acuerdo</p>
+          </div>
+          <button class="sett-pill-btn" id="wallet-settle-btn" onclick="liquidateConfirm()" style="display:none;">
+            Ajustar
+          </button>
+        </div>
+
+        <div class="settlement-history-block" style="margin-top:0.8rem;">
+          <h5 class="sub-label">Ajustes recientes</h5>
+          <div class="tx-list" id="wallet-settle-history"></div>
+        </div>
+      </div>
+
+      <!-- Balance Reservations / Locks block -->
+      <div class="section-block" style="margin-top: 1rem;">
+        <div class="block-header">
+          <span class="block-title font-title">Reservas / Bloqueos de Saldo</span>
+          <button class="action-add-btn" style="color: var(--b); font-weight: 700; font-size: 0.8rem;" onclick="openNewReservationSheet()">+ Nueva Reserva</button>
+        </div>
+        <p class="desc-p">Apartar montos de carteras específicas. Este monto se resta de tu "Disponible" para resguardar fondos de forma segura.</p>
+        <div class="tx-list" id="wallet-reservations-list" style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+          <!-- Reservation items rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- ZELLE SUB-FUNDS & SEGMENTATION (Apple frosted design) -->
+      <div class="section-block glass-panel" style="margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--radius-xl); background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08);">
+        <div class="block-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <span class="block-title font-title" style="color: white; font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i data-lucide="pie-chart" style="color:var(--green); width: 20px; height: 20px;"></i> Segmentación Zelle
+            </span>
+            <div style="font-size:0.75rem; color:var(--txt3); margin-top:2px;">Distribución y movimientos internos del fondo principal</div>
+          </div>
+        </div>
+
+        <!-- Radial Donut SVG & Value display side-by-side -->
+        <div class="zelle-donut-wrapper">
+          <!-- Dynamic donut chart SVG -->
+          <div style="position:relative; width:110px; height:110px; display:flex; align-items:center; justify-content:center;">
+             <svg width="110" height="110" viewBox="0 0 42 42" class="donut-chart-svg" id="zelle-donut-chart">
+                <!-- SVG content generated dynamically -->
+             </svg>
+             <div style="position:absolute; text-align:center;">
+               <div style="font-size:0.6rem; color:var(--txt3); text-transform:uppercase; font-weight:700; letter-spacing:0.02em;">Zelle</div>
+               <div style="font-size:0.95rem; font-weight:800; color:white; font-family:var(--font-mono);" id="zelle-total-usd-label">$0.00</div>
+             </div>
+          </div>
+          
+          <!-- Legend color codes -->
+          <div style="flex:1; display:flex; flex-direction:column; gap:0.4rem; font-size:0.75rem;">
+             <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span style="width:10px; height:10px; border-radius:50%; background:var(--green); display:inline-block;"></span>
+                <span style="color:var(--txt2); flex:1;">Casa</span>
+                <strong style="color:white; font-family:var(--font-mono);" id="zelle-legend-casa">$0.00</strong>
+             </div>
+             <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span style="width:10px; height:10px; border-radius:50%; background:var(--amber); display:inline-block;"></span>
+                <span style="color:var(--txt2); flex:1;">Camioneta</span>
+                <strong style="color:white; font-family:var(--font-mono);" id="zelle-legend-camioneta">$0.00</strong>
+             </div>
+             <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span style="width:10px; height:10px; border-radius:50%; background:var(--b); display:inline-block;"></span>
+                <span style="color:var(--txt2); flex:1;">Mauricio</span>
+                <strong style="color:white; font-family:var(--font-mono);" id="zelle-legend-mauricio">$0.00</strong>
+             </div>
+             <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span style="width:10px; height:10px; border-radius:50%; background:var(--purple); display:inline-block;"></span>
+                <span style="color:var(--txt2); flex:1;">Stefani</span>
+                <strong style="color:white; font-family:var(--font-mono);" id="zelle-legend-stefani">$0.00</strong>
+             </div>
+             <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span style="width:10px; height:10px; border-radius:50%; background:#f06292; display:inline-block;"></span>
+                <span style="color:var(--txt2); flex:1;">Maria</span>
+                <strong style="color:white; font-family:var(--font-mono);" id="zelle-legend-maria">$0.00</strong>
+             </div>
+          </div>
+        </div>
+
+        <!-- Apple Folder tabs / Carpetotas -->
+        <div class="folder-tabs-container">
+          <button type="button" class="folder-tab active" data-subfund="casa" onclick="setActiveSubfundTab('casa')">
+             <i data-lucide="home"></i>
+             <span class="ft-title">Casa</span>
+          </button>
+          <button type="button" class="folder-tab" data-subfund="camioneta" onclick="setActiveSubfundTab('camioneta')">
+             <i data-lucide="truck"></i>
+             <span class="ft-title">Camioneta</span>
+          </button>
+          <button type="button" class="folder-tab" data-subfund="mauricio" onclick="setActiveSubfundTab('mauricio')">
+             <i data-lucide="user"></i>
+             <span class="ft-title">Mauricio</span>
+          </button>
+          <button type="button" class="folder-tab" data-subfund="stefani" onclick="setActiveSubfundTab('stefani')">
+             <i data-lucide="activity"></i>
+             <span class="ft-title">Stefani</span>
+          </button>
+          <button type="button" class="folder-tab" data-subfund="maria" onclick="setActiveSubfundTab('maria')">
+             <i data-lucide="palette"></i>
+             <span class="ft-title">Maria</span>
+          </button>
+        </div>
+
+        <!-- Tab contents (Movements segmented) -->
+        <div class="subfund-details-panel" style="background:rgba(0,0,0,0.18); border-radius:var(--radius-lg); padding:1rem; border:1px solid rgba(255,255,255,0.04);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:0.6rem;">
+             <span style="font-size:0.75rem; color:var(--txt3); font-weight:700;" id="subfund-panel-title">Fondos en Casa / Generales</span>
+             <strong style="color:var(--green); font-size:1.15rem; font-family:var(--font-mono);" id="subfund-panel-amount">$0.00</strong>
+          </div>
+          <div class="tx-list" id="subfund-logs-list" style="max-height: 250px; overflow-y: auto; display:flex; flex-direction:column; gap:0.4rem;">
+             <!-- Segmented transaction list populated here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: CLIENTES (KREIKA) ==================== -->
+    <section class="section" id="section-clientes">
+      <div class="section-block">
+        <div class="block-header">
+          <span class="block-title font-title" style="display:flex; align-items:center; gap:4px;">
+            Clientes 
+            <svg class="logo-kreika-svg" viewBox="0 0 1080 1080" style="height:15px; width:auto; fill:currentColor; display:inline-block;"><path d="m127.23,518.22c0,1.85,1.5,3.35,3.35,3.35h3.35c11.39,0,22.11-2.29,32.16-6.87,10.05-4.58,18.76-10.89,26.13-18.93,7.37-8.04,13.18-17.48,17.42-28.31,3.87-9.88,5.98-20.38,6.32-31.47.05-1.79,1.55-3.2,3.34-3.2h30.17c1.86,0,3.39,1.52,3.35,3.39-.48,22.33-5.78,42.53-15.88,60.6-9.77,17.48-22.81,31.46-39.11,41.94-1.98,1.27-2.06,4.09-.18,5.51,5.6,4.24,10.88,9.42,15.84,15.54,6.14,7.6,12.23,17.09,18.26,28.48l34.83,64.07c1.21,2.23-.4,4.95-2.94,4.95h-38.27c-1.23,0-2.36-.67-2.94-1.75l-26.86-49.51c-4.92-9.16-9.66-16.8-14.24-22.95-4.58-6.14-9.38-11.06-14.41-14.74-5.03-3.68-10.44-6.25-16.25-7.71-5.81-1.45-12.51-2.18-20.1-2.18h0c-1.85,0-3.35,1.5-3.35,3.35v92.14c0,1.85-1.5,3.35-3.35,3.35h-33.5c-1.85,0-3.35-1.5-3.35-3.35v-217.78c0-1.85,1.5-3.35,3.35-3.35h33.5c1.85,0,3.35,1.5,3.35,3.35v82.08Z"/><path d="m368.12,526.69c0,1.78-1.4,3.24-3.18,3.34-10.35.54-18.68,3.75-24.96,9.63-6.93,6.48-10.39,15.3-10.39,26.47v87.78c0,1.85-1.5,3.35-3.35,3.35h-30.15c-1.85,0-3.35-1.5-3.35-3.35v-86.44c0-11.39,1.78-21.66,5.36-30.82,3.57-9.16,8.65-16.97,15.24-23.45,6.59-6.48,14.52-11.44,23.79-14.91,8.31-3.1,17.48-4.82,27.51-5.14,1.9-.06,3.48,1.45,3.48,3.35v30.19Z"/><path d="m381.53,576.85c0-12.06,2.06-23.23,6.2-33.5,4.13-10.27,9.88-19.15,17.25-26.64,7.37-7.48,16.13-13.29,26.3-17.42,10.16-4.13,21.27-6.2,33.34-6.2s23.17,2.07,33.34,6.2c10.16,4.14,18.93,9.94,26.3,17.42,7.37,7.49,13.12,16.37,17.26,26.64,4.13,10.28,6.2,21.44,6.2,33.5,0,1.57-.06,3.07-.17,4.52-.06.79-.17,1.69-.33,2.7-.25,1.63-1.67,2.83-3.31,2.83h-120.7c-2.16,0-3.79,2.02-3.26,4.12,2.4,9.46,7.08,17.08,14.03,22.86,7.93,6.59,18.14,9.88,30.66,9.88,8.49,0,16.02-1.56,22.62-4.69,6.05-2.87,11.03-6.98,14.92-12.3.64-.88,1.65-1.43,2.75-1.43h33.75c2.33,0,3.97,2.33,3.15,4.51-2.53,6.71-5.81,12.86-9.83,18.44-4.92,6.82-10.78,12.62-17.59,17.42-6.81,4.81-14.41,8.49-22.78,11.06-8.38,2.57-17.37,3.85-26.97,3.85-12.06,0-23.18-2.07-33.34-6.2-10.17-4.13-18.93-9.88-26.3-17.25-7.37-7.37-13.12-16.19-17.25-26.47-4.14-10.27-6.2-21.55-6.2-33.84Zm122.07-16.75c2.44,0,4.06-2.52,3.06-4.74-3.23-7.16-7.97-12.95-14.23-17.37-7.6-5.36-16.87-8.04-27.81-8.04s-20.55,2.68-28.14,8.04c-6.28,4.43-10.96,10.24-14.03,17.43-.95,2.21.68,4.69,3.08,4.69h78.07Z"/><path d="m592.94,419.39c6.7,0,12.28,2.24,16.75,6.7,4.47,4.47,6.7,10.05,6.7,16.75s-2.24,12.29-6.7,16.75c-4.47,4.47-10.05,6.7-16.75,6.7s-12.29-2.23-16.75-6.7c-4.47-4.46-6.7-10.05-6.7-16.75s2.23-12.28,6.7-16.75,10.05-6.7,16.75-6.7Zm-15.08,77.06h30.15c1.85,0,3.35,1.5,3.35,3.35v154.12c0,1.85-1.5,3.35-3.35,3.35h-30.15c-1.85,0-3.35-1.5-3.35-3.35v-154.12c0-1.85,1.5-3.35,3.35-3.35Z"/><path d="m778.15,496.44c1.9,0,3.41,1.59,3.35,3.49-.46,14.89-3.91,28.19-10.33,39.9-6.2,11.29-14.71,20.66-25.55,28.1-1.87,1.28-1.96,3.97-.2,5.39,4.87,3.93,9.49,8.56,13.86,13.92,5.47,6.7,10.89,14.74,16.25,24.12l23.57,40.88c1.29,2.23-.32,5.02-2.9,5.02h-34.82c-1.2,0-2.3-.64-2.9-1.67l-20.14-34.85c-3.8-6.48-7.54-11.89-11.22-16.25-3.68-4.35-7.65-7.87-11.89-10.55-4.25-2.68-8.94-4.57-14.07-5.7-5.14-1.11-11.06-1.68-17.76-1.68h-1.68v67.34c0,1.85-1.5,3.35-3.35,3.35h-30.15c-1.85,0-3.35-1.5-3.35-3.35v-217.78c0-1.85,1.5-3.35,3.35-3.35h30.15c1.85,0,3.35,1.5,3.35,3.35v110.9c0,1.85,1.5,3.35,3.35,3.35h0c18.98,0,33.67-4.74,44.06-14.24,9.72-8.89,14.9-21.06,15.52-36.51.07-1.79,1.55-3.2,3.34-3.2h30.17Z"/><path d="m932.66,578.53v-18.43c0-1.85,1.5-3.35,3.35-3.35h30.15c1.85,0,3.35,1.5,3.35,3.35v40.88c0,7.15,2.06,12.73,6.2,16.75,3.54,3.45,8.27,5.42,14.19,5.91,1.74.14,3.06,1.65,3.06,3.4v30.14c0,1.92-1.61,3.44-3.52,3.36-8.89-.41-17.04-2.39-24.45-5.95-7.24-3.48-13.27-8.12-18.09-13.93-1.21-1.46-3.37-1.65-4.79-.39-6.75,6-14.43,10.77-23.01,14.32-9.72,4.02-20.27,6.03-31.66,6.03s-22.11-2.13-32.16-6.37c-10.05-4.24-18.76-10.05-26.13-17.42-7.37-7.37-13.18-16.08-17.42-26.13-4.25-10.05-6.37-20.77-6.37-32.16s2.12-22.39,6.37-32.33c4.24-9.94,10.05-18.59,17.42-25.97,7.37-7.37,16.08-13.18,26.13-17.42,10.05-4.24,20.77-6.37,32.16-6.37h78.73c1.85,0,3.35,1.5,3.35,3.35v30.15c0,1.85-1.5,3.35-3.35,3.35h-78.73c-6.26,0-12.12,1.17-17.59,3.52-5.48,2.35-10.28,5.53-14.41,9.55-4.14,4.02-7.37,8.77-9.72,14.24-2.35,5.48-3.52,11.45-3.52,17.92s1.17,12.18,3.52,17.76c2.35,5.59,5.58,10.39,9.72,14.41,4.13,4.02,8.93,7.2,14.41,9.55,5.47,2.35,11.33,3.52,17.59,3.52s12.45-1.17,17.92-3.52c5.47-2.35,10.22-5.53,14.24-9.55,4.02-4.02,7.2-8.82,9.55-14.41,2.35-5.58,3.52-11.5,3.52-17.76Z"/></svg>
+            Design
+          </span>
+          <button class="action-add-btn" onclick="openNewClientSheet()">+ Agregar Cliente</button>
+        </div>
+
+        <!-- Metric of Expected Income vs Obtained -->
+        <div class="kreika-metrics-bar">
+          <div class="metric-segment">
+            <span class="ms-lbl">Facturación total</span>
+            <span class="ms-val" id="kreika-total-billed">$0.00</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-segment">
+            <span class="ms-lbl">Cobrado este mes</span>
+            <span class="ms-val text-green" id="kreika-total-paid">$0.00</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-segment">
+            <span class="ms-lbl">Por Cobrar</span>
+            <span class="ms-val text-rose" id="kreika-total-pending">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Filter / Search Clients -->
+        <div class="search-box">
+          <i data-lucide="users"></i>
+          <input type="text" id="client-search" placeholder="Buscar cliente..." oninput="renderClients()" />
+        </div>
+
+        <div class="clients-list-grid" id="clients-list-container">
+          <!-- Clients inject here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: PRESUPUESTO & AHORROS ==================== -->
+    <section class="section" id="section-presupuesto">
+      <!-- core budget plan card -->
+      <div class="section-block">
+        <div class="block-header">
+          <span class="block-title font-title">Presupuesto Mensual</span>
+          <button class="link-btn" onclick="openBudgetConfigSheet()">Ajustar plan</button>
+        </div>
+
+        <div class="budget-plan-card">
+          <div class="bpc-row">
+            <span>Ingreso Neto (KREIKA + otros)</span>
+            <strong id="budget-net-income">$850.00</strong>
+          </div>
+          <div class="bpc-divider"></div>
+          <div class="bpc-expenses-list">
+            <div class="bpc-expense-item">
+              <span>🛝 Salidas recreación</span>
+              <strong id="budget-exp-salidas">-$60.00</strong>
+            </div>
+            <div class="bpc-expense-item">
+              <span>📢 Ads / Marketing</span>
+              <strong id="budget-exp-ads">-$40.00</strong>
+            </div>
+            <div class="bpc-expense-item">
+              <span>🤖 Antigravity AI subscription</span>
+              <strong id="budget-exp-ai">-$20.00</strong>
+            </div>
+          </div>
+          <div class="bpc-divider"></div>
+          <div class="bpc-row">
+            <span>Monto para distribuir 👛</span>
+            <strong class="text-orange" id="budget-distributable">$730.00</strong>
+          </div>
+        </div>
+
+        <!-- Elegant Budget Progress Bars -->
+        <div class="budget-progress-block" style="margin-top: 1.25rem;">
+          <h4 class="sub-label">Ejecución de Gasto Mensual (Límites)</h4>
+          <div class="progress-list" id="budget-progress-list">
+            <!-- Dynamically rendered progress bars -->
+          </div>
+        </div>
+
+        <!-- Zelle Sub-funds Subdivisions -->
+        <div class="budget-progress-block" style="margin-top: 1.25rem;">
+          <h4 class="sub-label">Saldos de Sub-Fondos en Zelle</h4>
+          <div class="progress-list" id="zelle-subfunds-list">
+            <!-- Casa, Camioneta, Mauricio, Stefani Personal, Maria Personal splits -->
+          </div>
+        </div>
+
+        <!-- Goals / Saving Goals Section -->
+        <div class="budget-progress-block" style="margin-top: 1.25rem;">
+          <div class="block-header">
+            <span class="block-title font-title">Metas de Ahorros Colectivas</span>
+            <button class="action-add-btn" style="color: var(--b); font-weight: 700; font-size: 0.8rem;" onclick="openAddGoal()">+ Nueva Meta</button>
+          </div>
+          <div class="goals-list" id="savings-list-container" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Planificador de Deseos / Compras / Ahorros (Wishlist) -->
+        <div class="budget-progress-block" style="margin-top: 1.5rem;">
+          <div class="block-header">
+            <span class="block-title font-title">Planificador de Deseos y Compras (Wishlist)</span>
+            <button class="action-add-btn" style="color: var(--a); font-weight: 700; font-size: 0.8rem;" onclick="openAddPlanItemPrompt()">+ Planificar</button>
+          </div>
+          <div class="planner-list" id="planner-list-container" style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: DIARIO & JORNAL ==================== -->
+    <section class="section" id="section-diario">
+      <div class="section-block">
+        <div class="block-header">
+          <span class="block-title font-title">Diario Duo (Journal)</span>
+          <button class="link-btn" onclick="openJournalSheet(today())">Añadir Hoy</button>
+        </div>
+
+        <!-- Calendar Month Header -->
+        <div class="calendar-hdr">
+          <button class="icon-btn" onclick="prevMonth()"><i data-lucide="chevron-left"></i></button>
+          <h3 id="calendar-month-year">Agosto 2026</h3>
+          <button class="icon-btn" onclick="nextMonth()"><i data-lucide="chevron-right"></i></button>
+        </div>
+
+        <!-- Calendar Grid Style (Bauhaus circles) -->
+        <div class="calendar-grid-wrapper">
+          <div class="calendar-weekdays">
+            <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span>
+          </div>
+          <div class="calendar-days-dots" id="calendar-days-container">
+            <!-- Bauhaus circular days inject here -->
+          </div>
+        </div>
+
+        <!-- Active Selected Day Detail Card -->
+        <div class="selected-day-journal-card" id="journal-day-detail" style="display:none;">
+          <!-- Inject dynamic journal detail -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: SYNC ==================== -->
+    <section class="section" id="section-sync">
+      <div class="section-block">
+        <div class="block-header">
+          <span class="block-title font-title">Compartición y Respaldo</span>
+        </div>
+        <p class="desc-p">Para mantener las cuentas sincronizadas en ambos teléfonos, exporta el archivo de datos y mándalo por WhatsApp, o impórtalo aquí.</p>
+        
+        <!-- WhatsApp Sync Guide Collapsible -->
+        <details class="sync-instructions-details" style="margin-top: 0.5rem; margin-bottom: 1rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: var(--radius-lg); padding: 0.75rem 1rem;">
+          <summary style="font-weight: 700; color: white; cursor: pointer; outline: none; display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; list-style: none;">
+            <i data-lucide="help-circle" style="width: 15px; height: 15px; color: var(--green);"></i>
+            <span>¿Cómo sincronizar por WhatsApp? (Guía paso a paso)</span>
+          </summary>
+          <div style="margin-top: 0.75rem; font-size: 0.75rem; line-height: 1.45; color: var(--txt2); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.6rem;">
+            <ol style="margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;">
+              <li><strong>Copiar:</strong> Toca abajo <em>"Copiar Datos de Sincronización"</em> en el teléfono emisor. Todo el estado financiero cifrado se copiará al portapapeles.</li>
+              <li><strong>Enviar:</strong> Abre WhatsApp, ve al chat con tu socia y pega el código enviado.</li>
+              <li><strong>Pegar:</strong> En el teléfono receptor, copia el código que recibiste en WhatsApp.</li>
+              <li><strong>Importar:</strong> Entra a esta pestaña de la aplicación en el teléfono receptor, pega el código en el recuadro gris de abajo y presiona <em>"Importar y Actualizar"</em>.</li>
+            </ol>
+            <p style="margin: 0.5rem 0 0 0; font-size: 0.68rem; color: var(--amber);">
+              ⚙️ <em>Este respaldo manual asegura privacidad total, manteniendo sus finanzas seguras sin usar nubes públicas.</em>
+            </p>
+          </div>
+        </details>
+        
+        <div class="sync-actions-card">
+          <button class="btn-full" onclick="exportStateData()">
+            <i data-lucide="copy"></i> Copiar Datos de Sincronización
+          </button>
+          
+          <div class="sync-divider">O</div>
+
+          <label class="form-label" style="text-align:center;">Pegar datos recibidos</label>
+          <textarea id="sync-paste-area" class="form-input text-area-sync" placeholder="Pega el código de sincronización aquí..."></textarea>
+          
+          <button class="btn-full confirm-btn" style="margin-top: 0.5rem;" onclick="importStateData()">
+            <i data-lucide="check"></i> Importar y Actualizar
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== BOTTOM NAV ========== -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="bnav-item active" id="bnav-dashboard" onclick="showSection('dashboard')">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Campus</span>
+    </button>
+    <button class="bnav-item" id="bnav-wallet" onclick="showSection('wallet')">
+      <i data-lucide="wallet"></i>
+      <span>Carteras</span>
+    </button>
+    <!-- FAB Center -->
+    <div class="bnav-fab-placeholder"></div>
+    <button class="bnav-item" id="bnav-clientes" onclick="showSection('clientes')">
+      <i data-lucide="users"></i>
+      <span>Kreika</span>
+    </button>
+    <button class="bnav-item" id="bnav-presupuesto" onclick="showSection('presupuesto')">
+      <i data-lucide="piggy-bank"></i>
+      <span>Presupuesto</span>
+    </button>
+    <button class="bnav-item" id="bnav-diario" onclick="showSection('diario')">
+      <i data-lucide="calendar"></i>
+      <span>Diario</span>
+    </button>
+  </nav>
+
+  <!-- ========== CENTER FAB (Registrar algo rápidamente) ========== -->
+  <button class="fab" id="fab" onclick="openQuickActionSheet()" title="Acción rápida">
+    <i data-lucide="plus"></i>
+  </button>
+
+  <!-- ==================== SCREEN SHEETS / MODALES OVERLAYS ==================== -->
+
+  <!-- QUICK ACTION SELECTOR SHEET -->
+  <div class="sheet-overlay" id="sheet-quick-action" onclick="closeSheetOnBg(event,'sheet-quick-action')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">¿Qué quieres registrar?</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-quick-action')"><i data-lucide="x"></i></button>
+      </div>
+      <div class="quick-buttons-row">
+        <button class="quick-btn-item purple-btn" onclick="closeSheet('sheet-quick-action'); openWithdrawalSheet()">
+          <i data-lucide="banknote"></i>
+          <span>Registrar Retiro</span>
+        </button>
+        <button class="quick-btn-item orange-btn" onclick="closeSheet('sheet-quick-action'); openQuickPaymentSheet()">
+          <i data-lucide="hand-coins"></i>
+          <span>Pago de Cliente</span>
+        </button>
+        <button class="quick-btn-item green-btn" onclick="closeSheet('sheet-quick-action'); openIncomeSheet()">
+          <i data-lucide="arrow-down-to-line"></i>
+          <span>Aporte / Ingreso</span>
+        </button>
+        <button class="quick-btn-item blue-btn" onclick="closeSheet('sheet-quick-action'); openJournalSheet(today())">
+          <i data-lucide="book-open"></i>
+          <span>Nota de Diario</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER WITHDRAWAL / GASTO SHEET -->
+  <div class="sheet-overlay" id="sheet-withdrawal" onclick="closeSheetOnBg(event,'sheet-withdrawal')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Registrar Retiro</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-withdrawal')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="withdrawal-form" onsubmit="submitWithdrawal(event)">
+        <!-- Wallet Source Selector -->
+        <div class="form-group">
+          <label class="form-label">¿De qué cartera retiras?</label>
+          <div class="wallet-horizontal-selector">
+            <button type="button" class="whs-btn active" data-wallet="Zelle" id="whs-Zelle" onclick="selectSourceWallet('Zelle')">
+              <i data-lucide="zap"></i><span>Zelle</span>
+            </button>
+            <button type="button" class="whs-btn" data-wallet="Efectivo" id="whs-Efectivo" onclick="selectSourceWallet('Efectivo')">
+              <i data-lucide="banknote"></i><span>Efectivo</span>
+            </button>
+            <button type="button" class="whs-btn" data-wallet="VES" id="whs-VES" onclick="selectSourceWallet('VES')">
+              <i data-lucide="coins"></i><span>Bs</span>
+            </button>
+          </div>
+          <input type="hidden" id="with-source" value="Zelle" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" id="with-amount-label">Monto (USD)</label>
+            <input class="form-input big-input" id="with-amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Quién registra / paga</label>
+            <div class="who-split-picker flex-row">
+              <button type="button" class="who-choice active" id="wp-A" onclick="setWithRegistrar('A')">S</button>
+              <button type="button" class="who-choice" id="wp-B" onclick="setWithRegistrar('B')">M</button>
+              <button type="button" class="who-choice" id="wp-Shared" onclick="setWithRegistrar('Shared')">🏡 Fondo</button>
+            </div>
+            <input type="hidden" id="with-who" value="A" />
+          </div>
+        </div>
+
+        <!-- Budget / target association option -->
+        <div class="form-group">
+          <label class="form-label">Tipo de Gasto / Presupuesto</label>
+          <select class="form-input form-select" id="with-budget-type">
+            <option value="FondoCasa">🏡 Fondo Casa / General</option>
+            <option value="Salidas">🛝 Salidas / Recreación</option>
+            <option value="Ads">📢 Ads / Publicidad</option>
+            <option value="Antigravity">🤖 Antigravity AI subscription</option>
+            <option value="Camioneta">🛻 Ahorro Camioneta (Stefani)</option>
+            <option value="PersonalStefani">🩺 Gastos personales Stefani</option>
+            <option value="PersonalMaria">🎨 Gastos personales Maria</option>
+            <option value="Mauricio">👤 Ahorro Mauricio</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">¿Cuál es el motivo del retiro?</label>
+          <input class="form-input" id="with-reason" type="text" placeholder="Ej: Pago de almuerzo, repuesto..." required />
+        </div>
+
+        <button type="submit" class="btn-full confirm-btn">
+          <i data-lucide="check"></i> Confirmar Retiro
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD KREIKA CLIENT SHEET -->
+  <div class="sheet-overlay" id="sheet-new-client" onclick="closeSheetOnBg(event,'sheet-new-client')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Agregar Cliente</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-new-client')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="new-client-form" onsubmit="submitNewClient(event)">
+        <div class="form-group">
+          <label class="form-label">Nombre del Cliente</label>
+          <input class="form-input" id="cli-name" type="text" placeholder="Ej: Restaurante Gourmet" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fecha de Inicio de Servicio</label>
+          <input class="form-input" id="cli-start" type="date" required />
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label">Día de Cobro (1-28)</label>
+            <input class="form-input" id="cli-billing-day" type="number" min="1" max="28" value="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Abono Inicial ($)</label>
+            <input class="form-input" id="cli-initial" type="number" min="0" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mensualidad ($)</label>
+            <input class="form-input" id="cli-fee" type="number" min="0" placeholder="Monthly fee" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-full orange-btn">
+          <i data-lucide="save"></i> Guardar Cliente
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CLIENT DETAIL / PAYMENT SHEET -->
+  <div class="sheet-overlay" id="sheet-client-detail" onclick="closeSheetOnBg(event,'sheet-client-detail')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="cd-title">Nombre del Cliente</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-client-detail')"><i data-lucide="x"></i></button>
+      </div>
+      <div class="client-detail-tabs">
+        <button class="cdt-btn active" id="cdt-history" onclick="switchDetailTab('history')">Historial</button>
+        <button class="cdt-btn" id="cdt-pay" onclick="switchDetailTab('pay')">Registrar Pago</button>
+      </div>
+
+      <!-- Tab: History -->
+      <div class="cdt-panel active" id="cdp-history">
+        <div class="client-info-fields">
+          <div class="cif-row">
+            <span>Fecha de inicio:</span>
+            <strong id="cd-start-date">Aug 2026</strong>
+          </div>
+          <div class="cif-row">
+            <span>Día de corte mensual:</span>
+            <strong id="cd-billing-day">Día 10</strong>
+          </div>
+          <div class="cif-row text-orange">
+            <span>Mensualidad:</span>
+            <strong id="cd-monthly-fee">$0.00</strong>
+          </div>
+          <div class="cif-row text-rose">
+            <span>Saldo pendiente:</span>
+            <strong id="cd-debt-fee">$0.00</strong>
+          </div>
+        </div>
+        
+        <h5 class="sub-label">Pagos y abonos registrados</h5>
+        <div class="tx-list scrollable-log" id="cd-payments-history">
+          <!-- payments list -->
+        </div>
+
+        <button class="btn-full del-btn-outline" id="cd-delete-client-btn">
+          <i data-lucide="trash-2"></i> Eliminar Cliente
+        </button>
+      </div>
+
+      <!-- Tab: Fast Register Payment -->
+      <div class="cdt-panel" id="cdp-pay">
+        <form id="client-pay-form" onsubmit="submitClientPayment(event)">
+          <input type="hidden" id="cd-pay-client-id" />
+          
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Monto Recibido (USD)</label>
+              <input class="form-input big-input" id="cd-pay-amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Destino de Cartera</label>
+              <select class="form-input form-select" id="cd-pay-wallet-dest">
+                <option value="Zelle">Zelle (USD)</option>
+                <option value="Efectivo">Efectivo (USD)</option>
+                <option value="VES">Cuenta Bs (VES)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tipo de cobro</label>
+            <div class="flex-row gap-04">
+              <label class="check-container-btn">
+                <input type="radio" name="pay-type" value="mensualidad" checked />
+                <span>Mensualidad</span>
+              </label>
+              <label class="check-container-btn">
+                <input type="radio" name="pay-type" value="abono" />
+                <span>Abono / Fracción</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Fecha del Pago</label>
+            <input class="form-input" id="cd-pay-date" type="date" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Nota o Referencia</label>
+            <input class="form-input" id="cd-pay-reference" type="text" placeholder="Ej: Pago Agosto" />
+          </div>
+
+          <button type="submit" class="btn-full confirm-btn">
+            <i data-lucide="check"></i> Confirmar Pago
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER PAYMENT (QUICK GLOBAL ACTION) -->
+  <div class="sheet-overlay" id="sheet-quick-payment" onclick="closeSheetOnBg(event,'sheet-quick-payment')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Seleccionar Cliente KREIKA</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-quick-payment')"><i data-lucide="x"></i></button>
+      </div>
+      <p class="desc-p">Selecciona de qué cliente estás recibiendo el pago:</p>
+      <div class="quick-client-select-list" id="quick-clients-container">
+        <!-- Client buttons injector -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT JOURNAL ENTRY SHEET -->
+  <div class="sheet-overlay" id="sheet-journal" onclick="closeSheetOnBg(event,'sheet-journal')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="journal-sheet-title">Nota de Diario</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-journal')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="journal-entry-form" onsubmit="submitJournalEntry(event)">
+        <input type="hidden" id="jou-date" />
+
+        <!-- Select Mood Face -->
+        <div class="form-group">
+          <label class="form-label">¿Cómo se sienten hoy?</label>
+          <div class="emoji-picker" id="journal-mood-picker">
+            <button type="button" class="mood-btn-choice selected" data-mood="happy" onclick="selectJournalMood(this, 'happy')">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--green)"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="9" r="1.5"/><circle cx="16" cy="9" r="1.5"/><path d="M7 13c1.5 2 5.5 2 7 0" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </button>
+            <button type="button" class="mood-btn-choice" data-mood="excited" onclick="selectJournalMood(this, 'excited')">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--a)"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 10l3-1M18 10l-3-1" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="12" cy="15" r="2"/></svg>
+            </button>
+            <button type="button" class="mood-btn-choice" data-mood="dizzy" onclick="selectJournalMood(this, 'dizzy')">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--purple)"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><line x1="7" y1="8" x2="9" y2="10" stroke="currentColor" stroke-width="2"/><line x1="9" y1="8" x2="7" y2="10" stroke="currentColor" stroke-width="2"/><line x1="15" y1="8" x2="17" y2="10" stroke="currentColor" stroke-width="2"/><line x1="17" y1="8" x2="15" y2="10" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="mood-btn-choice" data-mood="sad" onclick="selectJournalMood(this, 'sad')">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--b)"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="10" r="1.5"/><circle cx="16" cy="10" r="1.5"/><path d="M16 16c-1.5-2-5.5-2-7 0" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </button>
+            <button type="button" class="mood-btn-choice" data-mood="confused" onclick="selectJournalMood(this, 'confused')">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--txt3)"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="7.5" cy="10" r="1.5"/><circle cx="16.5" cy="10" r="1.5"/><line x1="8" y1="15" x2="16" y2="14" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <input type="hidden" id="jou-mood" value="happy" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">¿Qué hicieron juntas hoy?</label>
+          <textarea class="form-input text-area-sync" id="jou-note" placeholder="Escribe un recuerdo o nota del día..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Foto del día (opcional)</label>
+          <div class="photo-upload-zone">
+            <input type="file" id="jou-photo-file" accept="image/*" onchange="previewJournalImage(this)" style="display:none;" />
+            <button type="button" class="upload-dummy-btn" onclick="q('jou-photo-file').click()">
+              <i data-lucide="image" id="journal-photo-icon"></i>
+              <span id="journal-photo-text">Subir una foto del día</span>
+            </button>
+            <div id="jou-photo-preview-container" class="preview-container" style="display:none;">
+              <img id="jou-photo-preview-img" src="" alt="Foto diaria" />
+              <button type="button" class="remove-preview-btn" onclick="clearJournalImagePreview()">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-full confirm-btn">
+          <i data-lucide="save"></i> Guardar entrada de diario
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROFILE EDIT SHEET (NAME & PHOTO) -->
+  <div class="sheet-overlay" id="sheet-edit-profile" onclick="closeSheetOnBg(event,'sheet-edit-profile')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Editar Perfil</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-edit-profile')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="edit-profile-form" onsubmit="submitProfileEdit(event)">
+        <input type="hidden" id="ep-who" />
+
+        <div class="form-group" style="text-align: center;">
+          <div class="profile-photo-modifier">
+            <img id="ep-photo-preview" class="avatar lg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23FF6B1A'/><text x='50' y='65' font-size='45' font-family='sans-serif' fill='white' text-anchor='middle'>S</text></svg>" />
+            <input type="file" id="ep-photo-file" accept="image/*" onchange="previewProfilePhoto(this)" style="display:none;" />
+            <button type="button" class="prof-camera-badge" onclick="q('ep-photo-file').click()"><i data-lucide="camera"></i></button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Alias o Nombre</label>
+          <input class="form-input" id="ep-alias" type="text" required />
+        </div>
+
+        <button type="submit" class="btn-full confirm-btn">
+          <i data-lucide="check"></i> Guardar Cambios
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WALLET TRANSACTION LOGS DETAIL MODAL -->
+  <div class="sheet-overlay" id="sheet-wallet-detail" onclick="closeSheetOnBg(event,'sheet-wallet-detail')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="wd-title">Movimientos de Cartera</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-wallet-detail')"><i data-lucide="x"></i></button>
+      </div>
+      <div class="wallet-stat-strip">
+        <span class="wss-lbl">Saldo Disponible:</span>
+        <strong id="wd-balance-val">$0.00</strong>
+      </div>
+      
+      <h5 class="sub-label">Historial de Transacciones</h5>
+      <div class="tx-list scrollable-log" id="wd-transactions-list">
+        <!-- List here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- BROWSER RECEIPT PREVIEW MODAL -->
+  <div class="sheet-overlay" id="sheet-receipt-view" onclick="closeSheetOnBg(event,'sheet-receipt-view')">
+    <div class="sheet" style="max-height:85%;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Comprobante de Retiro</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-receipt-view')"><i data-lucide="x"></i></button>
+      </div>
+      <div class="receipt-full-image-container">
+        <img id="receipt-full-img" src="" alt="Comprobante completo" style="max-width:100%; border-radius:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);" />
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIG BUDGET SHEET -->
+  <div class="sheet-overlay" id="sheet-config-budget" onclick="closeSheetOnBg(event,'sheet-config-budget')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Ajustar Plan Presupuestario</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-config-budget')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="config-budget-form" onsubmit="submitBudgetConfig(event)">
+        <div class="form-group">
+          <label class="form-label">Ingreso Estimado Total ($)</label>
+          <input class="form-input" id="cb-income" type="number" min="0" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gastos Fijos: Salidas ($)</label>
+          <input class="form-input" id="cb-salidas" type="number" min="0" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gastos Fijos: Ads ($)</label>
+          <input class="form-input" id="cb-ads" type="number" min="0" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gastos Fijos: Antigravity Subscription ($)</label>
+          <input class="form-input" id="cb-ai" type="number" min="0" required />
+        </div>
+        
+        <button type="submit" class="btn-full confirm-btn">
+          <i data-lucide="save"></i> Actualizar Cuotas
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NEW BLOCK RESERVATION SHEET -->
+  <div class="sheet-overlay" id="sheet-new-reservation" onclick="closeSheetOnBg(event,'sheet-new-reservation')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Reservar / Bloquear Saldo</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-new-reservation')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="new-reservation-form" onsubmit="submitNewReservation(event)">
+        <div class="form-group">
+          <label class="form-label">¿A qué cartera aplicar el bloqueo?</label>
+          <select class="form-input form-select" id="res-wallet" required>
+            <option value="Zelle">Zelle (USD)</option>
+            <option value="Efectivo">Efectivo (USD)</option>
+            <option value="VES">Cuenta Bs (VES)</option>
+          </select>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Monto a Bloquear ($ / Bs)</label>
+            <input class="form-input big-input" id="res-amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mecanismo / Motivo</label>
+            <input class="form-input" id="res-title" type="text" placeholder="Ej: Pago de luz, reservar..." required />
+          </div>
+        </div>
+        <button type="submit" class="btn-full confirm-btn" style="margin-top: 0.5rem;">
+          <i data-lucide="lock"></i> Bloquear Saldo
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- REGISTER INCOME SHEET -->
+  <div class="sheet-overlay" id="sheet-income" onclick="closeSheetOnBg(event,'sheet-income')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Registrar Ingreso / Aporte</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-income')"><i data-lucide="x"></i></button>
+      </div>
+      <form id="income-form" onsubmit="submitIncome(event)">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Monto ($ / Bs)</label>
+            <input class="form-input big-input" id="inc-amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destino de Cartera</label>
+            <select class="form-input form-select" id="inc-wallet" onchange="toggleIncomeZelleOptions()" required>
+              <option value="Zelle">Zelle (USD)</option>
+              <option value="Efectivo">Efectivo (USD)</option>
+              <option value="VES">Cuenta Bs (VES)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Quién aporta / De dónde viene</label>
+          <select class="form-input form-select" id="inc-by" required>
+            <option value="Shared">Kreika (Negocio Principal)</option>
+            <option value="A">Stefani (Aporte Extra)</option>
+            <option value="B">Maria (Aporte Extra)</option>
+            <option value="Otro">Otro origen</option>
+          </select>
+        </div>
+
+        <!-- options specific to Zelle -->
+        <div id="inc-zelle-options" style="display: block;">
+          <div class="form-group flex-row gap-04" style="align-items: center; margin: 0.5rem 0;">
+            <input type="checkbox" id="inc-fragment" checked onchange="toggleIncomeZelleMode()" style="width:18px; height:18px;" />
+            <label for="inc-fragment" class="form-label" style="text-transform:none; cursor:pointer;">¿Fragmentar proporcionalmente a sub-fondos?</label>
+          </div>
+
+          <div class="form-group" id="inc-subfund-group" style="display: none;">
+            <label class="form-label">Depositar directo al Sub-Fondo Zelle</label>
+            <select class="form-input form-select" id="inc-zelle-subfund">
+              <option value="casa">🏡 Fondo Casa / General</option>
+              <option value="camioneta">🛻 Ahorro Camioneta (Stefani)</option>
+              <option value="mauricio">👤 Ahorro Mauricio</option>
+              <option value="disponibleStefani">Disponibles Stefani</option>
+              <option value="disponibleMaria">Disponibles Maria</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Motivo / Mención</label>
+          <input class="form-input" id="inc-details" type="text" placeholder="Ej: Aporte extra para gastos comunes" required />
+        </div>
+
+        <button type="submit" class="btn-full confirm-btn" style="margin-top: 0.5rem;">
+          <i data-lucide="check"></i> Confirmar Ingreso
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ZELLE FRAGMENTATION SHEET -->
+  <div class="sheet-overlay" id="sheet-fragmentation" onclick="closeSheetOnBg(event,'sheet-fragmentation')">
+    <div class="sheet" style="max-height:92%;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Distribución Zelle</h2>
+        <button class="icon-btn" onclick="closeSheet('sheet-fragmentation')"><i data-lucide="x"></i></button>
+      </div>
+      
+      <div style="background: var(--bg3); padding: 0.8rem; border-radius: var(--radius); margin-bottom: 1rem; text-align: center;">
+        <span style="font-size:0.75rem; color:var(--txt3); text-transform:uppercase; font-weight:700; letter-spacing:0.05em;">Monto a distribuir</span>
+        <div style="font-size:1.8rem; font-family:var(--font-mono); font-weight:700; color:var(--green);" id="frag-origin-amount">$0.00</div>
+      </div>
+
+      <form id="fragmentation-form" onsubmit="submitFragmentation(event)">
+        <input type="hidden" id="frag-hidden-total" value="0" />
+        <input type="hidden" id="frag-hidden-wallet" value="Zelle" />
+        <input type="hidden" id="frag-hidden-details" value="" />
+        <input type="hidden" id="frag-hidden-by" value="" />
+
+        <div class="form-group">
+          <label class="form-label">🏡 Fondo Casa / General</label>
+          <input class="form-input" id="frag-casa" type="number" step="0.01" min="0" oninput="recalculateFragSum()" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">🛻 Ahorro Camioneta (Stefani)</label>
+          <input class="form-input" id="frag-camioneta" type="number" step="0.01" min="0" oninput="recalculateFragSum()" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">🩺 Disponible Stefani</label>
+            <input class="form-input" id="frag-stefani" type="number" step="0.01" min="0" oninput="recalculateFragSum()" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">🎨 Disponible Maria</label>
+            <input class="form-input" id="frag-maria" type="number" step="0.01" min="0" oninput="recalculateFragSum()" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">👤 Ahorro Mauricio (Hermano/Cuñado)</label>
+          <input class="form-input" id="frag-mauricio" type="number" step="0.01" min="0" oninput="recalculateFragSum()" required />
+        </div>
+
+        <!-- Status indicator -->
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg3); padding:0.65rem 0.8rem; border-radius:var(--radius); margin:1rem 0;">
+          <span style="font-size:0.75rem; font-weight:700; color:var(--txt2);">Suma de Distribución:</span>
+          <span style="font-family:var(--font-mono); font-weight:700; font-size:0.9rem;" id="frag-sum-status">0.00 / 0.00</span>
+        </div>
+
+        <!-- Reset button & Confirm button row -->
+        <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+          <button type="button" class="btn-full" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); color:white; flex:1; cursor:pointer;" onclick="resetProportionalFragmentation()">
+            Restablecer
+          </button>
+          <button type="submit" class="btn-full confirm-btn" id="frag-submit-btn" style="flex:1;" disabled>
+            <i data-lucide="check"></i> Confirmar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
